@@ -1,0 +1,238 @@
+/* Landing Page Hero Styles */
+
+.hero {
+    padding: 3.5rem 1.5rem 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #e8f3ee;
+    color: #2e7d56;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid #cce5d8;
+    margin-bottom: 2rem;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.badge-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #2e7d56;
+    border-radius: 50%;
+}
+
+.hero-title {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #111111;
+    margin-bottom: 1.25rem;
+}
+
+.hero-title .title-accent {
+    color: #3b9468;
+    font-style: normal;
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: #666666;
+    line-height: 1.6;
+    max-width: 620px;
+    margin: 0 auto 2.25rem;
+    font-weight: 400;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 3.5rem;
+}
+
+.btn-primary-hero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #0f0f0f;
+    color: #ffffff;
+    padding: 0.85rem 1.75rem;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.btn-primary-hero:hover {
+    background: #2a2a2a;
+}
+
+.btn-secondary-hero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #0f0f0f;
+    color: #ffffff;
+    padding: 0.85rem 1.75rem;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.btn-secondary-hero:hover {
+    background: #2a2a2a;
+}
+
+/* Dashboard Mock Window */
+.hero-dashboard-window {
+    width: 100%;
+    max-width: 820px;
+    background: #faf8f5;
+    border: 1px solid #eee8e0;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.window-dots {
+    display: flex;
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.dot-red { background: #f28b82; }
+.dot-yellow { background: #fbbc04; }
+.dot-green { background: #81c995; }
+
+.dashboard-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.stat-card {
+    background: #ffffff;
+    border: 1px solid #e8e4dc;
+    border-radius: 14px;
+    padding: 1.25rem;
+    text-align: left;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: #888888;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 0.35rem;
+    letter-spacing: -0.02em;
+}
+
+.stat-subtext {
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.stat-subtext.negative { color: #d9534f; }
+.stat-subtext.positive { color: #3b9468; }
+.stat-subtext.neutral { color: #999999; }
+
+.chart-card {
+    background: #ffffff;
+    border: 1px solid #e8e4dc;
+    border-radius: 14px;
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.chart-row {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.chart-category {
+    width: 50px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #555555;
+    text-align: left;
+}
+
+.chart-track {
+    flex: 1;
+    height: 10px;
+    background: #f2efe9;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.chart-fill {
+    height: 100%;
+    border-radius: 999px;
+}
+
+.fill-food {
+    background: #e59b24;
+}
+
+.fill-travel {
+    background: #3b82f6;
+}
+
+.fill-bills {
+    background: #7c3aed;
+}
+
+@media (max-width: 680px) {
+    .stats-row {
+        grid-template-columns: 1fr;
+    }
+    .hero-title {
+        font-size: 2.2rem;
+    }
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    .btn-primary-hero, .btn-secondary-hero {
+        width: 100%;
+    }
+}
