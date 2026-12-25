@@ -26,7 +26,17 @@
 
     <div class="hero-actions">
         <a href="{{ url_for('register') }}" class="btn-primary-hero">Create free account</a>
-        <a href="#how-it-works" class="btn-secondary-hero">See how it works</a>
+        <button type="button" id="seeHowItWorksBtn" class="btn-secondary-hero">See how it works</button>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="video-modal-overlay" style="display: none;">
+        <div class="video-modal-content">
+            <button type="button" id="closeVideoModal" class="video-modal-close" aria-label="Close modal">&times;</button>
+            <div class="video-responsive-wrapper">
+                <iframe id="videoIframe" src="" title="How Spendly Works" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
     </div>
 
     <div class="hero-dashboard-window">
@@ -107,4 +117,51 @@
     </div>
 </section>
 
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const seeHowItWorksBtn = document.getElementById('seeHowItWorksBtn');
+        const videoModal = document.getElementById('videoModal');
+        const closeVideoModal = document.getElementById('closeVideoModal');
+        const videoIframe = document.getElementById('videoIframe');
+
+        // Placeholder YouTube embed URL with autoplay enabled when modal opens
+        const videoUrl = 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1';
+
+        function openModal() {
+            videoIframe.src = videoUrl;
+            videoModal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            videoModal.style.display = 'none';
+            videoIframe.src = ''; // Stops video playback
+        }
+
+        if (seeHowItWorksBtn) {
+            seeHowItWorksBtn.addEventListener('click', openModal);
+        }
+
+        if (closeVideoModal) {
+            closeVideoModal.addEventListener('click', closeModal);
+        }
+
+        if (videoModal) {
+            videoModal.addEventListener('click', function(e) {
+                if (e.target === videoModal) {
+                    closeModal();
+                }
+            });
+        }
+
+        // Close modal on Escape key press
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && videoModal.style.display === 'flex') {
+                closeModal();
+            }
+        });
+    });
+</script>
 {% endblock %}
